@@ -1,0 +1,56 @@
+# SPDX-License-Identifier: MIT
+name: Replay
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  replay:
+    name: Manifest; verify and check_extensions under python -O; exact output comparison; negative control
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check MANIFEST.sha256
+        run: sha256sum -c MANIFEST.sha256
+      - name: Run the fast scripts in a fresh copy and compare with the shipped outputs
+        run: |
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/results"; cp -R code "$D/"; cd "$D"
+          python3 -I -c 'import sys; print(sys.version)'
+          set -e
+          P="python3 -I -B -O"
+          $P code/verify.py --output-dir results
+          $P code/check_extensions.py --output results/extensions.json
+          # Policy (README.md, ENVIRONMENT.txt): exact integer outputs; only python, platform, elapsed_seconds,
+          # checker_sha256 and data_sha256 are ignored.
+          python3 -I -B -O "$GITHUB_WORKSPACE/tools/compare_results.py" "$GITHUB_WORKSPACE/results" results cone_checks.json positive_generators.json seed_checks.json main_binary_family_checks.json summary.json extensions.json
+      - name: Negative control (expected coefficient sum 100 changed to 101 must fail under python -O)
+        run: |
+          N="$RUNNER_TEMP/neg"; mkdir -p "$N"; cp -R code "$N/"; cd "$N"
+          sed -i 's/check(sum(c88) == 100, "smallest member coefficient sum")/check(sum(c88) == 101, "smallest member coefficient sum")/' code/check_extensions.py
+          grep -q 'sum(c88) == 101' code/check_extensions.py
+          if python3 -I -B -O code/check_extensions.py --output neg.json > out.txt 2>&1; then echo "changed expectation not detected"; exit 1; fi
+          grep "smallest member coefficient sum" out.txt; echo "negative control detected"
+      - name: Working tree unchanged
+        run: test -z "$(git status --porcelain)"
+  exhaustive-search:
+    # About 6 minutes on one core; kept off the critical path (manual dispatch only). The release replay ran it.
+    if: github.event_name == 'workflow_dispatch'
+    name: Exhaustive searches (search_small.py) under python -O; exact output comparison
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run search_small.py and compare
+        run: |
+          D="$RUNNER_TEMP/pkg"; mkdir -p "$D/results"; cp -R code "$D/"; cd "$D"
+          python3 -I -B -O code/search_small.py --output results/search_small.json
+          python3 -I -B -O "$GITHUB_WORKSPACE/tools/compare_results.py" "$GITHUB_WORKSPACE/results" results search_small.json

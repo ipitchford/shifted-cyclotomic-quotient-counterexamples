@@ -1,0 +1,18 @@
+{
+  "checker_sha256": "7719a288aad81b23e13ceed9cdf7ade0b31e6d076e200b8ee04404427b8279a4",
+  "cone_vectors": 7776,
+  "data_sha256": {
+    "cone_checks.json": "909e39328944c7e9def09050d23e64e6d6f860d6ff3d00390ae632f6813cd41f",
+    "main_binary_family_checks.json": "cadf31d2175cfe77f4592c5f5a7f56f3ed92ff1f83c8f17bd00d24c65eca7698",
+    "positive_generators.json": "413696d449aec22cd2f46e0d5516d2dba6272559ce26ecf473c6c7e171205ef5",
+    "seed_checks.json": "ba5bd37573e8b0b1632c6f486a91beb534d1f77d362bdfd03970b3b0e8e6f232"
+  },
+  "elapsed_seconds": 0.737374,
+  "full_polynomial_identity_cases": 7,
+  "large_truncated_cases": 2,
+  "limitation": "Finite exact arithmetic checks; no proof-assistant verification and no automated novelty certification.",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "status": "all listed finite checks passed",
+  "third_party_dependencies": []
+}

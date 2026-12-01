@@ -1,0 +1,92 @@
+{
+ "A_all_multisets_degree_le_88": {
+  "polynomial_cases": 80498,
+  "cases_with_negative_coefficient": [
+   {
+    "m": 22,
+    "support_with_multiplicity": [
+     3,
+     14,
+     18,
+     20
+    ],
+    "degree": 88,
+    "first_negative_degree": 25
+   }
+  ],
+  "gap_and_negative": 1,
+  "gap_but_nonnegative": 0,
+  "negative_without_gap": 0
+ },
+ "B_at_most_three_factors_n_le_40_open_range": {
+  "polynomial_cases": 142656,
+  "cases_with_negative_coefficient": [],
+  "gap_and_negative": 0,
+  "gap_but_nonnegative": 0,
+  "negative_without_gap": 0
+ },
+ "C_binary_n_le_22_m_le_2n": {
+  "polynomial_cases": 1486096,
+  "cases_with_negative_coefficient": [
+   {
+    "m": 22,
+    "support_with_multiplicity": [
+     3,
+     14,
+     18,
+     20
+    ],
+    "degree": 88,
+    "first_negative_degree": 25
+   },
+   {
+    "m": 22,
+    "support_with_multiplicity": [
+     6,
+     7,
+     14,
+     18,
+     20
+    ],
+    "degree": 110,
+    "first_negative_degree": 29
+   },
+   {
+    "m": 22,
+    "support_with_multiplicity": [
+     12,
+     14,
+     17,
+     18,
+     20
+    ],
+    "degree": 110,
+    "first_negative_degree": 39
+   },
+   {
+    "m": 22,
+    "support_with_multiplicity": [
+     3,
+     12,
+     14,
+     17,
+     18,
+     20
+    ],
+    "degree": 132,
+    "first_negative_degree": 25
+   }
+  ],
+  "gap_and_negative": 4,
+  "gap_but_nonnegative": 0,
+  "negative_without_gap": 0
+ },
+ "metadata": {
+  "python": "3.14.7 (main, Aug  5 2026, 10:29:49) [Clang 21.0.0 (clang-2100.1.1.101)]",
+  "platform": "macOS-27.2.1-arm64-arm-64bit-Mach-O",
+  "third_party_dependencies": [],
+  "checker_sha256": "765846b05cd8f11aba769f03af1ff611a342ebdd7a8b950bb63edc2ba942f311",
+  "elapsed_seconds": 352.108,
+  "status": "all listed exhaustive checks passed"
+ }
+}

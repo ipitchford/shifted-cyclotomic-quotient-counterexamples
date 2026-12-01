@@ -1,0 +1,249 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 1 December 2026 for 0.1.0-candidate from the dated searches of the internal AI-assisted review and source retrieval (November 2026, later-work check 25 November 2026), refs.bib, REVIEW_SUMMARY.md and the paper (Sections 1 and 6). It records scrutiny performed, not historical priority.",
+ "contributionMap": [
+  {
+   "claim": "Semigroup obstruction: for m >= n-1 a numerator degree outside the semigroup of denominator degrees forces a negative coefficient",
+   "unit": "statement",
+   "paperLocation": "Lemma 2.1, Remark 2.2",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar citations of Gatzweiler-Krattenthaler and of Gatzweiler-Levican-Santibanez-Yoshida; arXiv papers 2608.30979, 2609.21431, 2610.19249 and 2610.26878; arXiv listing of 2603.22226 (still v1); the Evidence Press corpus",
+     "query": "later work on GK Conjecture 4, shifted cyclotomic quotients, fake Gaussian sequences, positivity of cyclotomic generating functions"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, obtained and read: Gatzweiler-Krattenthaler (arXiv 2502.06032v3 and the Ramanujan J. record), Gatzweiler-Levican-Santibanez-Yoshida (arXiv 2603.22226v1), Billey-Swanson (EJC 31(4) P4.4)",
+     "query": "exact statements of Conjectures 1, 3, 4; Stanton example; GLY Proposition 1.4 and Corollary 1.8; whether any counterexample or semigroup obstruction is already known"
+    }
+   ],
+   "closestPriorWork": "GLY Proposition 1.4 (sufficient semigroup criterion for all subsets)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "necessity of the full-set case only; GLY criterion credited"
+  },
+  {
+   "claim": "Four-factor family of counterexamples to GK Conjecture 4; smallest member degree 88 with coefficient -1 at q^25",
+   "unit": "statement",
+   "paperLocation": "Theorem 3.1, Example 3.2",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar citations of Gatzweiler-Krattenthaler and of Gatzweiler-Levican-Santibanez-Yoshida; arXiv papers 2608.30979, 2609.21431, 2610.19249 and 2610.26878; arXiv listing of 2603.22226 (still v1); the Evidence Press corpus",
+     "query": "later work on GK Conjecture 4, shifted cyclotomic quotients, fake Gaussian sequences, positivity of cyclotomic generating functions"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, obtained and read: Gatzweiler-Krattenthaler (arXiv 2502.06032v3 and the Ramanujan J. record), Gatzweiler-Levican-Santibanez-Yoshida (arXiv 2603.22226v1), Billey-Swanson (EJC 31(4) P4.4)",
+     "query": "exact statements of Conjectures 1, 3, 4; Stanton example; GLY Proposition 1.4 and Corollary 1.8; whether any counterexample or semigroup obstruction is already known"
+    }
+   ],
+   "closestPriorWork": "GK Conjecture 4 and computer evidence; GLY Corollary 1.8",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "first counterexamples found in the searches"
+  },
+  {
+   "claim": "Growth bound mu(n) > n^(3/2)/sqrt(2) - 5n; no linear threshold",
+   "unit": "statement",
+   "paperLocation": "Corollary 3.3",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar citations of Gatzweiler-Krattenthaler and of Gatzweiler-Levican-Santibanez-Yoshida; arXiv papers 2608.30979, 2609.21431, 2610.19249 and 2610.26878; arXiv listing of 2603.22226 (still v1); the Evidence Press corpus",
+     "query": "later work on GK Conjecture 4, shifted cyclotomic quotients, fake Gaussian sequences, positivity of cyclotomic generating functions"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, obtained and read: Gatzweiler-Krattenthaler (arXiv 2502.06032v3 and the Ramanujan J. record), Gatzweiler-Levican-Santibanez-Yoshida (arXiv 2603.22226v1), Billey-Swanson (EJC 31(4) P4.4)",
+     "query": "exact statements of Conjectures 1, 3, 4; Stanton example; GLY Proposition 1.4 and Corollary 1.8; whether any counterexample or semigroup obstruction is already known"
+    }
+   ],
+   "closestPriorWork": "GLY Corollary 1.8 (upper bound 2n floor(n/2) - 2)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "upper bound credited to GLY"
+  },
+  {
+   "claim": "Exhaustive small-case searches",
+   "unit": "statement",
+   "paperLocation": "Proposition 3.4",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar citations of Gatzweiler-Krattenthaler and of Gatzweiler-Levican-Santibanez-Yoshida; arXiv papers 2608.30979, 2609.21431, 2610.19249 and 2610.26878; arXiv listing of 2603.22226 (still v1); the Evidence Press corpus",
+     "query": "later work on GK Conjecture 4, shifted cyclotomic quotients, fake Gaussian sequences, positivity of cyclotomic generating functions"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, obtained and read: Gatzweiler-Krattenthaler (arXiv 2502.06032v3 and the Ramanujan J. record), Gatzweiler-Levican-Santibanez-Yoshida (arXiv 2603.22226v1), Billey-Swanson (EJC 31(4) P4.4)",
+     "query": "exact statements of Conjectures 1, 3, 4; Stanton example; GLY Proposition 1.4 and Corollary 1.8; whether any counterexample or semigroup obstruction is already known"
+    }
+   ],
+   "closestPriorWork": "GK computer evidence for Conjectures 1 and 3",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "finite statement by exhaustion"
+  },
+  {
+   "claim": "Binary counterexamples with arbitrarily many -1 coefficients",
+   "unit": "statement",
+   "paperLocation": "Theorem 4.1",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar citations of Gatzweiler-Krattenthaler and of Gatzweiler-Levican-Santibanez-Yoshida; arXiv papers 2608.30979, 2609.21431, 2610.19249 and 2610.26878; arXiv listing of 2603.22226 (still v1); the Evidence Press corpus",
+     "query": "later work on GK Conjecture 4, shifted cyclotomic quotients, fake Gaussian sequences, positivity of cyclotomic generating functions"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, obtained and read: Gatzweiler-Krattenthaler (arXiv 2502.06032v3 and the Ramanujan J. record), Gatzweiler-Levican-Santibanez-Yoshida (arXiv 2603.22226v1), Billey-Swanson (EJC 31(4) P4.4)",
+     "query": "exact statements of Conjectures 1, 3, 4; Stanton example; GLY Proposition 1.4 and Corollary 1.8; whether any counterexample or semigroup obstruction is already known"
+    }
+   ],
+   "closestPriorWork": "none found",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": ""
+  },
+  {
+   "claim": "Classification of polynomiality and positivity on one five-element support",
+   "unit": "statement",
+   "paperLocation": "Theorem 5.1, Corollary 5.2",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar citations of Gatzweiler-Krattenthaler and of Gatzweiler-Levican-Santibanez-Yoshida; arXiv papers 2608.30979, 2609.21431, 2610.19249 and 2610.26878; arXiv listing of 2603.22226 (still v1); the Evidence Press corpus",
+     "query": "later work on GK Conjecture 4, shifted cyclotomic quotients, fake Gaussian sequences, positivity of cyclotomic generating functions"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, obtained and read: Gatzweiler-Krattenthaler (arXiv 2502.06032v3 and the Ramanujan J. record), Gatzweiler-Levican-Santibanez-Yoshida (arXiv 2603.22226v1), Billey-Swanson (EJC 31(4) P4.4)",
+     "query": "exact statements of Conjectures 1, 3, 4; Stanton example; GLY Proposition 1.4 and Corollary 1.8; whether any counterexample or semigroup obstruction is already known"
+    }
+   ],
+   "closestPriorWork": "GK Lemma 5 (used for one nonnegativity step)",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "GK Lemma 5 credited"
+  },
+  {
+   "claim": "Method: cyclotomic cancellation identities combined with a numerator gap of the denominator semigroup",
+   "unit": "method",
+   "paperLocation": "Sections 2-5",
+   "searches": [
+    {
+     "date": "2026-11-25",
+     "corpus": "Semantic Scholar citations of Gatzweiler-Krattenthaler and of Gatzweiler-Levican-Santibanez-Yoshida; arXiv papers 2608.30979, 2609.21431, 2610.19249 and 2610.26878; arXiv listing of 2603.22226 (still v1); the Evidence Press corpus",
+     "query": "later work on GK Conjecture 4, shifted cyclotomic quotients, fake Gaussian sequences, positivity of cyclotomic generating functions"
+    },
+    {
+     "date": "2026-11-25",
+     "corpus": "the cited works, obtained and read: Gatzweiler-Krattenthaler (arXiv 2502.06032v3 and the Ramanujan J. record), Gatzweiler-Levican-Santibanez-Yoshida (arXiv 2603.22226v1), Billey-Swanson (EJC 31(4) P4.4)",
+     "query": "exact statements of Conjectures 1, 3, 4; Stanton example; GLY Proposition 1.4 and Corollary 1.8; whether any counterexample or semigroup obstruction is already known"
+    }
+   ],
+   "closestPriorWork": "GLY numerical-semigroup viewpoint; standard cyclotomic divisibility",
+   "verdict": "partially-known-cited",
+   "verdictNote": "components standard; combination new in the searches"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "Gatzweiler, M. and Krattenthaler, C., A positivity conjecture for a quotient of q-binomial coefficients, The Ramanujan Journal 69(1), Article 13 (arXiv:2502.06032v3)",
+   "usedFor": "statement of Conjectures 1, 3, 4; Stanton example; Lemma 5",
+   "readWhat": "whole paper",
+   "date": "2026-11-25",
+   "evidenceLocator": "https://doi.org/10.1007/s11139-025-01285-2"
+  },
+  {
+   "citation": "Gatzweiler, M., Levican-Santibanez, F. and Yoshida, A., Cyclotomic generating functions, empty weighted complete intersections and positivity, arXiv:2603.22226v1",
+   "usedFor": "Proposition 1.4 criterion; Corollary 1.8 bound",
+   "readWhat": "whole paper",
+   "date": "2026-11-25",
+   "evidenceLocator": "https://arxiv.org/abs/2603.22226"
+  },
+  {
+   "citation": "Billey, S. C. and Swanson, J. P., Cyclotomic generating functions, The Electronic Journal of Combinatorics 31(4), P4.4",
+   "usedFor": "background on cyclotomic generating functions",
+   "readWhat": "relevant sections",
+   "date": "2026-11-25",
+   "evidenceLocator": "https://doi.org/10.37236/12687"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Order of growth of mu(n) unknown",
+   "closingQuestion": "Is mu(n)/n^(3/2) bounded?",
+   "triedOrSearched": "family limited by z = eps p^2 <= n",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "stated in Section 6",
+   "whyNotClosedNow": "stated in Section 6"
+  },
+  {
+   "limitation": "Sufficiency of the gap condition",
+   "closingQuestion": "Question 6.1: does absence of numerator gaps imply nonnegativity?",
+   "triedOrSearched": "exhaustive searches (a)-(c): zero exceptions",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "posed as Question 6.1",
+   "whyNotClosedNow": "posed as Question 6.1"
+  },
+  {
+   "limitation": "Symmetric and q-binomial versions untouched",
+   "closingQuestion": "Do GK Conjectures 1 and 3 hold?",
+   "triedOrSearched": "not attempted",
+   "estimatedCost": "new research",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "outside scope; stated",
+   "whyNotClosedNow": "outside scope; stated"
+  },
+  {
+   "limitation": "Binary threshold table",
+   "closingQuestion": "Smallest shift ratio for binary counterexamples by n?",
+   "triedOrSearched": "needs compiled code",
+   "estimatedCost": "days",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "not needed for the main claims",
+   "whyNotClosedNow": "not needed for the main claims"
+  },
+  {
+   "limitation": "Scripts must fail under python -O",
+   "closingQuestion": "Do the checks survive optimisation?",
+   "triedOrSearched": "explicit check(); negative control exits 1 under -O",
+   "estimatedCost": "hours",
+   "cheap": true,
+   "decision": "CLOSED",
+   "reasonOpen": "",
+   "whyNotClosedNow": ""
+  },
+  {
+   "limitation": "Literature search of limited scope",
+   "closingQuestion": "Would a wider search change attribution?",
+   "triedOrSearched": "citation searches and later arXiv papers read",
+   "estimatedCost": "library time",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "priority claimed only within the searches",
+   "whyNotClosedNow": "priority claimed only within the searches"
+  }
+ ],
+ "extensionScout": {
+  "by": "the internal review and the lead",
+  "date": "2026-11-25",
+  "proposals": [
+   "unbounded m/n",
+   "minimal counterexamples",
+   "gap dichotomy",
+   "binary threshold table",
+   "symmetric case"
+  ],
+  "actions": [
+   "done: Theorem 3.1, Corollary 3.3",
+   "done: Proposition 3.4",
+   "necessity done (Lemma 2.1); converse posed as Question 6.1",
+   "not done: open",
+   "not attempted: open"
+  ]
+ }
+}

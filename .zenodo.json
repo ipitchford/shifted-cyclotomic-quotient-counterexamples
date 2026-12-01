@@ -1,0 +1,57 @@
+{
+ "title": "Negative coefficients in shifted cyclotomic quotients: a semigroup obstruction and counterexamples to a positivity conjecture",
+ "upload_type": "publication",
+ "publication_type": "preprint",
+ "description": "<p><strong>Unrefereed research candidate.</strong> Many counting problems in combinatorics give a polynomial written as a fraction: a product of factors (1 &minus; q<sup>c</sup>) on top over the same number of factors (1 &minus; q<sup>d</sup>) below, as for the q-binomial coefficients. Gatzweiler and Krattenthaler (The Ramanujan Journal 69, Article 13) studied the fractions in which every top degree is a bottom degree plus one common shift m, and conjectured (their Conjecture 4) that when m is at least the largest bottom degree n, being a polynomial forces all coefficients to be nonnegative. Gatzweiler, Levic&aacute;n-Santib&aacute;&ntilde;ez and Yoshida (arXiv:2603.22226) proved this whenever m &gt; 2n&lfloor;n/2&rfloor; &minus; 2.</p><p><strong>Results.</strong> (1) A semigroup obstruction (Lemma 2.1): if m &ge; n &minus; 1 and a numerator degree m + i is not a sum of denominator degrees, the coefficient of q<sup>m+i</sup> is negative. (2) An explicit three-parameter family of four-factor counterexamples with binary exponents (Theorem 3.1). Its smallest member, (1&minus;q<sup>25</sup>)(1&minus;q<sup>36</sup>)(1&minus;q<sup>40</sup>)(1&minus;q<sup>42</sup>) / ((1&minus;q<sup>3</sup>)(1&minus;q<sup>14</sup>)(1&minus;q<sup>18</sup>)(1&minus;q<sup>20</sup>)), with m = 22, is a polynomial of degree 88 with coefficient &minus;1 at q<sup>25</sup>, because 25 is not a sum of 3, 14, 18 and 20; an exhaustive search shows it is the only counterexample of degree at most 88. (3) For every n &ge; 20 there are counterexamples with m &gt; n<sup>3/2</sup>/&radic;2 &minus; 5n (Corollary 3.3), so no hypothesis m &ge; Cn restores positivity. (4) Binary-exponent counterexamples with arbitrarily many coefficients equal to &minus;1 (Theorem 4.1), and a complete classification of polynomiality and positivity on one five-element support (Theorem 5.1).</p><p><strong>Limits.</strong> The symmetric-exponent conjecture (Conjecture 3), Stanton's conjecture and the q-binomial quotient conjecture (Conjecture 1) are not affected. The largest shift admitting a counterexample is not determined; it lies between about n<sup>3/2</sup>/&radic;2 and 2n&lfloor;n/2&rfloor; &minus; 2. Whether the absence of numerator gaps is sufficient for positivity is posed as Question 6.1, supported only by exhaustive computation on small cases. No new algebraic-geometric criterion is claimed.</p><p><strong>Contents.</strong> The paper (LaTeX source and PDF), three standard-library Python scripts with exact integer arithmetic (verification of the classification and the binary family; checks of the family, the growth bound and the progressions; the three exhaustive searches) with their JSON outputs, the bibliography, a machine-readable index, a research-gate record, a review summary, a replay receipt and SHA-256 sums.</p><p><strong>Assurance.</strong> Written proofs with exact computational checks. Internal AI-assisted review only: a combined Claude review in five roles, a clean replay, one revision round with extensions, and a re-review with a proof audit of every new proof. No Astra/Codex review took place. This is not peer review, independent reproduction or formal verification. Creator: Anonymous. Text CC0-1.0; code MIT.</p>",
+ "creators": [
+  {
+   "name": "Anonymous"
+  }
+ ],
+ "access_right": "open",
+ "license": "cc-zero",
+ "version": "0.1.0-candidate",
+ "publication_date": "2026-12-01",
+ "keywords": [
+  "cyclotomic generating functions",
+  "q-binomial coefficients",
+  "positivity conjecture",
+  "counterexample",
+  "numerical semigroups",
+  "nonnegative coefficients",
+  "combinatorics"
+ ],
+ "notes": "Code (*.py and the CI workflow) is MIT; prose, manuscript, results and records are CC0-1.0.",
+ "related_identifiers": [
+  {
+   "identifier": "https://github.com/ipitchford/shifted-cyclotomic-quotient-counterexamples/tree/v0.1.0-candidate",
+   "relation": "isSupplementTo",
+   "scheme": "url"
+  },
+  {
+   "identifier": "https://evidencepress.org/releases/shifted-cyclotomic-quotient-counterexamples/",
+   "relation": "isDocumentedBy",
+   "scheme": "url"
+  },
+  {
+   "identifier": "10.37236/12687",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "10.1007/s11139-025-01285-2",
+   "relation": "references",
+   "scheme": "doi"
+  },
+  {
+   "identifier": "arXiv:2502.06032",
+   "relation": "references",
+   "scheme": "arxiv"
+  },
+  {
+   "identifier": "arXiv:2603.22226",
+   "relation": "references",
+   "scheme": "arxiv"
+  }
+ ]
+}

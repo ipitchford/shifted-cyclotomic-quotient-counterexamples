@@ -1,0 +1,790 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=27mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{xcolor}
+\usepackage{hyperref}
+\definecolor{mulberry}{HTML}{6B3659}
+\hypersetup{colorlinks=true,linkcolor=mulberry,citecolor=mulberry,urlcolor=mulberry,
+  pdftitle={Negative coefficients in shifted cyclotomic quotients},
+  pdfauthor={Anonymous}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{theoremA}{Theorem A}
+\newtheorem*{theoremB}{Theorem B}
+\newtheorem*{theoremC}{Theorem C}
+\newtheorem*{theoremD}{Theorem D}
+\theoremstyle{definition}
+\newtheorem{question}[theorem]{Question}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathcal F}
+\DeclareMathOperator{\supp}{supp}
+\setlength{\parskip}{4pt}
+\setlength{\parindent}{0pt}
+\setlength{\emergencystretch}{2em}
+\title{Negative coefficients in shifted cyclotomic quotients:\\
+a semigroup obstruction and counterexamples\\
+to a positivity conjecture}
+\author{Anonymous}
+\date{November 2026. DOI \href{https://doi.org/10.5281/zenodo.24723263}{10.5281/zenodo.24723263}}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For integers $m\geq n\geq1$ and nonnegative integers $a_1,\dots,a_n$,
+Gatzweiler and Krattenthaler conjectured that whenever
+$\prod_{i=1}^n\bigl((1-q^{m+i})/(1-q^i)\bigr)^{a_i}$ is a polynomial in $q$,
+all of its coefficients are nonnegative. We show that this fails, and fails
+robustly. A one-line semigroup lemma shows that, once $m\geq n-1$, a
+numerator degree $m+i$ with $a_i>0$ that cannot be written as a sum of
+denominator degrees forces a negative coefficient. Using it we give an
+explicit three-parameter family of four-factor counterexamples with all
+exponents $0$ or $1$. Its smallest member, with $m=22$ and nonzero exponents
+at $3,14,18,20$, has degree $88$; an exhaustive search shows that it is the
+only counterexample of degree at most $88$. The family contains
+counterexamples with $m>n^{3/2}/\sqrt2-5n$ for every $n\geq20$, so no
+hypothesis of the form $m\geq Cn$ restores positivity; the known sufficient
+condition requires $m$ of order $n^2$. We also give binary-exponent
+examples with arbitrarily many negative coefficients, and a complete
+classification of polynomiality and positivity on one five-element support.
+All results are proved, and accompanied by exact integer verification. The
+symmetric-exponent conjecture and the original conjecture for quotients of
+$q$-binomial coefficients are not affected.
+\end{abstract}
+
+\section{Introduction}\label{sec:intro}
+
+This section explains the problem, what was known, what is new and how
+the paper is organised.
+
+\subsection{The problem}
+
+Many counting problems in combinatorics produce polynomials of the form
+\begin{equation}\label{eq:cgf}
+\frac{(1-q^{c_1})(1-q^{c_2})\cdots(1-q^{c_k})}{(1-q^{d_1})(1-q^{d_2})\cdots(1-q^{d_k})},
+\end{equation}
+with as many factors on top as below. The $q$-binomial coefficients are the
+standard example: they count partitions in a rectangle by size. When such a
+quotient is a polynomial with nonnegative coefficients it is called a
+\emph{cyclotomic generating function}; Billey and Swanson~\cite{BS} survey
+these objects and their appearances in combinatorics, representation theory
+and probability. Two questions arise for any quotient~\eqref{eq:cgf}: is it
+a polynomial, and if so, are its coefficients nonnegative? The first is
+decided by divisibility (every cyclotomic polynomial must occur at least as
+often above as below). The second is much harder, and is the subject of this
+paper.
+
+Gatzweiler and Krattenthaler~\cite{GK} studied the family obtained by
+shifting every denominator degree by the same amount. For $m,n\geq1$ and an
+exponent vector $\mathbf a=(a_1,\dots,a_n)\in\Z_{\geq0}^n$, set
+\begin{equation}\label{eq:definition}
+ \F_{m,\mathbf a}(q)=
+ \prod_{i=1}^n\left(\frac{1-q^{m+i}}{1-q^i}\right)^{a_i}.
+\end{equation}
+Following an unpublished conjecture of Stanton on ``fake Gaussian
+sequences'' (as reported in~\cite{GK,GLY}), which assumes a symmetric
+exponent vector and polynomiality for every shift $m$, they proposed three
+increasingly general statements~\cite[Conjectures 1, 3 and 4]{GK}. The most
+general is the following.
+
+\begin{conjecture}[{Gatzweiler and Krattenthaler~\cite[Conjecture 4]{GK}}]
+\label{conj:GK4}
+Let $m\geq n\geq1$ and $\mathbf a\in\Z_{\geq0}^n$. If
+$\F_{m,\mathbf a}(q)$ is a polynomial, then all of its coefficients are
+nonnegative.
+\end{conjecture}
+
+The hypothesis $m\geq n$ matters: Stanton's example with $m=1$ and
+$n=17$ is a polynomial with the term $-q^7$~\cite{GK}.
+Conjecture~\ref{conj:GK4} is repeated as Conjecture 1.3 of Gatzweiler,
+Levic\'an-Santib\'a\~nez and Yoshida~\cite{GLY}.
+
+\subsection{What was known}
+
+Gatzweiler and Krattenthaler proved several cases of their Conjecture 1
+(quotients of two $q$-binomial coefficients with the same top argument) and
+reported extensive computer evidence for Conjectures 1 and 3~\cite{GK}.
+Gatzweiler, Levic\'an-Santib\'a\~nez and Yoshida~\cite{GLY} gave a
+sufficient condition for nonnegativity in terms of numerical semigroups.
+Their Proposition 1.4 characterises when the numerator and denominator
+degrees are those of an empty weighted complete intersection, a situation
+in which the quotient is a Hilbert series and so has nonnegative
+coefficients; the condition is that, for every subset of the denominator
+factors, at least as many numerator degrees lie in the additive semigroup
+generated by that subset. As a consequence~\cite[Corollary 1.8]{GLY}, Conjecture~\ref{conj:GK4}
+holds whenever
+\begin{equation}\label{eq:GLY}
+ m>2n\lfloor n/2\rfloor-2,
+\end{equation}
+in particular whenever $m\geq n^2$. So for each $n$ only finitely many shifts
+$m$ remained open.
+
+\subsection{What is new}
+
+We show that Conjecture~\ref{conj:GK4} is false, and that the failure is not
+confined to a thin set of shifts near $n$. The main results are as follows.
+Notation is fixed in Section~\ref{sec:notation}; $\langle D\rangle$ denotes
+the additive semigroup generated by a set $D$ of positive integers, and
+$\supp\mathbf a=\{i:a_i>0\}$.
+
+\begin{theoremA}[Semigroup obstruction, Lemma~\ref{lem:gap}]
+If $m\geq n-1$, $a_i>0$ and $m+i\notin\langle\supp\mathbf a\rangle$, then
+the coefficient of $q^{m+i}$ in $\F_{m,\mathbf a}$ is at most $-a_i$.
+\end{theoremA}
+
+Thus, in the range of Conjecture~\ref{conj:GK4}, the ``all numerator
+degrees'' case of the sufficient condition of~\cite{GLY} is also necessary.
+
+\begin{theoremB}[A four-factor family, Theorem~\ref{thm:family}]
+For integers $p\geq3$, $k\geq2$ and $\varepsilon\geq2$ with
+$\gcd(p,\varepsilon)=1$, put $x=\varepsilon(kp+1)$,
+$y=\varepsilon(kp+p+1)$, $z=\varepsilon p^2$ and
+$m=\varepsilon(kp(p-1)-1)$. Then
+\[
+ \frac{(1-q^{m+p})(1-q^{m+x})(1-q^{m+y})(1-q^{m+z})}
+      {(1-q^{p})(1-q^{x})(1-q^{y})(1-q^{z})}
+\]
+is a polynomial, $m\geq\max(y,z)$, and the coefficient of $q^{m+p}$ is $-1$.
+\end{theoremB}
+
+The case $(p,k,\varepsilon)=(3,2,2)$ gives the counterexample
+\begin{equation}\label{eq:smallest}
+ \frac{(1-q^{25})(1-q^{36})(1-q^{40})(1-q^{42})}
+      {(1-q^{3})(1-q^{14})(1-q^{18})(1-q^{20})}
+ =(1+q^{18})(1+q^{20})\frac{(1-q^{25})(1-q^{42})}{(1-q^{3})(1-q^{14})},
+\end{equation}
+with $m=22$, $n=20$, degree $88$, and coefficient $-1$ at $q^{25}$ and
+$q^{63}$. An exhaustive computation (Proposition~\ref{prop:small}) shows
+that this is the only counterexample of degree at most $88$ and that no
+counterexample has three or fewer factors when $n\leq40$.
+
+\begin{theoremC}[No linear threshold, Corollary~\ref{cor:growth}]
+For every $n\geq20$ there is a polynomial $\F_{m,\mathbf a}$ with a negative
+coefficient, four binary exponents supported in $\{1,\dots,n\}$, and shift
+$m>n^{3/2}/\sqrt2-5n$; for $n\geq72$ this shift also satisfies $m\geq n$.
+\end{theoremC}
+
+So replacing $m\geq n$ by $m\geq Cn$ does not rescue
+Conjecture~\ref{conj:GK4} for any constant $C$. The largest shift admitting
+a counterexample lies between about $n^{3/2}/\sqrt2$ and the bound
+$2n\lfloor n/2\rfloor-2$ of~\eqref{eq:GLY}.
+
+\begin{theoremD}[Many negative coefficients, Theorem~\ref{thm:binary}]
+There are counterexamples with binary exponents, support of greatest common
+divisor one, and arbitrarily many coefficients equal to $-1$.
+\end{theoremD}
+
+Finally, Section~\ref{sec:cone} classifies completely, for the shift $22$
+and the five denominator indices $6,14,18,20,21$, which exponent vectors
+give polynomials and which of those are nonnegative. The polynomial cases
+form a cone with five generators, and nonnegativity holds exactly on one
+face.
+
+None of this touches Conjectures 1 and 3 of~\cite{GK}: our exponent vectors
+are not symmetric, and the quotients are not of the $q$-binomial form of
+Conjecture 1. The common mechanism, a cyclotomic cancellation that makes
+the quotient a polynomial while a numerator degree falls into a gap of the
+denominator semigroup, also suggests a corrected form of
+Conjecture~\ref{conj:GK4}, stated as Question~\ref{q:dichotomy}.
+
+\subsection{Roadmap}
+
+Section~\ref{sec:notation} fixes notation and proves the semigroup
+obstruction. Section~\ref{sec:family} constructs the four-factor family,
+derives the growth bound and reports the exhaustive small-case search.
+Section~\ref{sec:binary} gives the binary family with many negative
+coefficients. Section~\ref{sec:cone} contains the five-support
+classification. Section~\ref{sec:discussion} discusses open questions, and
+Section~\ref{sec:computation} describes the accompanying exact computations.
+
+\section{Notation and the semigroup obstruction}\label{sec:notation}
+
+This section fixes notation and proves the lemma behind every negative
+coefficient in the paper except those of Section~\ref{sec:binary}.
+
+\paragraph{Notation.}
+Throughout, $\F_{m,\mathbf a}$ is the quotient~\eqref{eq:definition}. Zero
+exponents are allowed, so the length $n$ of $\mathbf a$ may exceed the
+largest index $i$ with $a_i>0$; we write
+$\supp\mathbf a=\{i:a_i>0\}$. We call $\mathbf a$ \emph{binary} if every
+$a_i\in\{0,1\}$, and its support \emph{primitive} if
+$\gcd(\supp\mathbf a)=1$. For a positive integer $k$, $[k]_t=(1-t^k)/(1-t)
+=1+t+\dots+t^{k-1}$, and $\Phi_d$ is the $d$th cyclotomic polynomial, so
+that $1-q^k=\prod_{d\mid k}\Phi_d(q)$ up to sign. The coefficient of $q^j$
+in a power series $G$ is $[q^j]G$. For a finite set $D$ of positive
+integers, $\langle D\rangle$ is the set of all sums of elements of $D$ with
+repetition, including $0$; integers not in $\langle D\rangle$ are its
+\emph{gaps}.
+
+Two standard facts are used repeatedly. First, $\F_{m,\mathbf a}\in\Z[q]$
+if and only if, for every $d\geq2$, the number of numerator degrees $m+i$
+divisible by $d$ is at least the number of denominator degrees $i$ divisible
+by $d$, both counted with multiplicity $a_i$. Second, every polynomial
+$\F_{m,\mathbf a}$ is reciprocal of degree $D=m\sum_ia_i$, that is,
+$q^D\F_{m,\mathbf a}(q^{-1})=\F_{m,\mathbf a}(q)$, because each factor
+$(1-q^{m+i})/(1-q^i)$ is. Hence a negative coefficient at $q^j$ is mirrored
+at $q^{D-j}$.
+
+\begin{lemma}[Semigroup obstruction]\label{lem:gap}
+Let $m\geq n-1$ and $\mathbf a\in\Z_{\geq0}^n$, and let $P(j)$ be the
+number of ways to write $j$ as a sum of denominator degrees, each index $i$
+being available in $a_i$ distinguishable copies; so
+$\sum_jP(j)q^j=\prod_i(1-q^i)^{-a_i}$ and $P(j)=0$ for $j<0$. Then, for
+every $1\leq i\leq n$,
+\begin{equation}\label{eq:gap-formula}
+ [q^{m+i}]\F_{m,\mathbf a}=P(m+i)-\sum_{j=1}^{i}a_jP(i-j).
+\end{equation}
+In particular, if $a_i>0$ and $m+i\notin\langle\supp\mathbf a\rangle$, then
+$[q^{m+i}]\F_{m,\mathbf a}\leq-a_i<0$.
+\end{lemma}
+
+The identity holds in the ring of formal power series and does not assume
+that $\F_{m,\mathbf a}$ is a polynomial.
+
+\begin{proof}
+Expand the numerator $\prod_j(1-q^{m+j})^{a_j}$. Its terms other than $1$
+and $-a_jq^{m+j}$ have degree at least $2m+2$, which exceeds $m+i$ because
+$i\leq n\leq m+1$. Multiplying by the denominator series gives
+\eqref{eq:gap-formula}. If $m+i$ is a gap of $\langle\supp\mathbf a\rangle$
+then $P(m+i)=0$; the term $j=i$ of the sum is $a_iP(0)=a_i$, and every other
+term is nonnegative.
+\end{proof}
+
+\begin{remark}\label{rem:GLY}
+In the language of~\cite[Proposition 1.4]{GLY}, the hypothesis of
+Lemma~\ref{lem:gap} says that the semigroup condition for the full set of
+denominator indices fails. By that proposition, the conditions for all
+subsets together characterise empty weighted complete intersections, and
+hence imply nonnegativity. Lemma~\ref{lem:gap} shows that, when
+$m\geq n-1$, the full-set condition alone is already necessary. No new
+algebraic-geometric criterion is claimed.
+\end{remark}
+
+\section{A four-factor family}\label{sec:family}
+
+This section constructs explicit counterexamples with four binary factors,
+shows that they reach shifts of order $n^{3/2}$, and records which small
+cases are counterexamples.
+
+\begin{theorem}\label{thm:family}
+Let $p\geq3$, $k\geq2$ and $\varepsilon\geq2$ be integers with
+$\gcd(p,\varepsilon)=1$, and set
+\[
+ x=\varepsilon(kp+1),\quad y=\varepsilon(kp+p+1),\quad z=\varepsilon p^2,
+ \quad m=\varepsilon\bigl(kp(p-1)-1\bigr).
+\]
+Let $\mathbf a$ have $a_p=a_x=a_y=a_z=1$ and all other entries $0$. Then:
+\begin{enumerate}[label=(\roman*)]
+\item $p,x,y,z$ are distinct, the support is primitive, and
+ $m\geq n:=\max(y,z)$;
+\item $\F_{m,\mathbf a}(q)=[m+p]_q\cdot\dfrac{[p]_{q^x}}{[p]_q}\cdot
+ [p-1]_{q^y}\cdot[k]_{q^z}$, a polynomial in $\Z[q]$ of degree $4m$;
+\item $m+p$ is a gap of $\langle p,x,y,z\rangle$, and
+ $[q^{m+p}]\F_{m,\mathbf a}=[q^{3m-p}]\F_{m,\mathbf a}=-1$.
+\end{enumerate}
+Hence $\F_{m,\mathbf a}$ is a counterexample to Conjecture~\ref{conj:GK4}
+with binary exponents.
+\end{theorem}
+
+\begin{proof}
+(i) Clearly $p<x<y$. Since $x\equiv y\equiv\varepsilon\pmod p$ and
+$\gcd(p,\varepsilon)=1$, neither $x$ nor $y$ is divisible by $p$, so both
+differ from $z$; and $z\neq p$ because $\varepsilon\geq2$. Any common
+divisor of the support divides $\gcd(p,x)=\gcd(p,\varepsilon)=1$. Finally,
+$m-y=\varepsilon\bigl(kp(p-2)-p-2\bigr)\geq\varepsilon(2p^2-5p-2)>0$ and
+$m-z=\varepsilon\bigl(kp(p-1)-1-p^2\bigr)\geq\varepsilon(p^2-2p-1)>0$, since
+$k\geq2$ and $p\geq3$.
+
+(ii) Direct expansion gives the three identities
+\begin{equation}\label{eq:family-identities}
+ m+y=px,\qquad m+z=(p-1)y,\qquad m+x=kz.
+\end{equation}
+Therefore
+\[
+\F_{m,\mathbf a}(q)=\frac{1-q^{m+p}}{1-q^p}\cdot\frac{1-q^{px}}{1-q^x}
+ \cdot\frac{1-q^{(p-1)y}}{1-q^y}\cdot\frac{1-q^{kz}}{1-q^z},
+\]
+which rearranges to the product in (ii). The factors $[m+p]_q$,
+$[p-1]_{q^y}$ and $[k]_{q^z}$ are polynomials. Since $\gcd(p,x)=1$, raising
+any root $\zeta\neq1$ of $\zeta^p=1$ to the power $x$ gives another such
+root, so every root of the squarefree monic polynomial $[p]_q$ is a root of
+$[p]_{q^x}$, and $[p]_{q^x}/[p]_q\in\Z[q]$. Each of the four factors
+of~\eqref{eq:definition} raises the degree by $m$.
+
+(iii) Modulo $p$ we have $x\equiv y\equiv\varepsilon$, $z\equiv0$ and
+$m+p\equiv-\varepsilon$. Suppose
+$m+p=\alpha p+\beta x+\gamma y+\delta z$ with nonnegative integers
+$\alpha,\beta,\gamma,\delta$. Reducing modulo $p$ gives
+$(\beta+\gamma+1)\varepsilon\equiv0$, hence $\beta+\gamma\equiv-1\pmod p$
+and $\beta+\gamma\geq p-1$. But then
+\[
+ m+p\geq(p-1)x=m+p+p(\varepsilon-1)>m+p,
+\]
+a contradiction (here $\varepsilon\geq2$ is used; for $\varepsilon=1$ the
+number $m+p=(p-1)x$ lies in the semigroup). So $m+p$ is a gap. By~\eqref{eq:gap-formula}, and since
+$p$ is the smallest index in the support,
+$[q^{m+p}]\F_{m,\mathbf a}=P(m+p)-P(0)=-1$. Reciprocity gives the same
+coefficient at $q^{4m-(m+p)}=q^{3m-p}$.
+\end{proof}
+
+\begin{example}\label{ex:smallest}
+The choice $(p,k,\varepsilon)=(3,2,2)$ gives $x=14$, $y=20$, $z=18$ and
+$m=22$, which is the quotient~\eqref{eq:smallest}. Here the identities
+\eqref{eq:family-identities} read $40=2\cdot20$, $42=3\cdot14$ and
+$36=2\cdot18$, and the gap is $25\notin\langle3,14,18,20\rangle$. Exact
+expansion shows that $q^{25}$ and $q^{63}$ carry the only negative
+coefficients, and that the coefficient sum is $100$.
+\end{example}
+
+Theorem~\ref{thm:family} gives a ratio $m/n$ close to $p-1$ when $k$ is
+large: if $k\geq p$ then $n=y$ and
+$m/n=(kp(p-1)-1)/(kp+p+1)\to p-1$ as $k\to\infty$. Since $p$ is arbitrary,
+$m/n$ is unbounded. The next corollary makes this quantitative. For $n\geq1$
+let $\mu(n)$ be the largest shift $m$ for which some
+$\mathbf a\in\Z_{\geq0}^n$ makes $\F_{m,\mathbf a}$ a polynomial with a
+negative coefficient. By~\eqref{eq:GLY}, $\mu(n)\leq2n\lfloor n/2\rfloor-2$
+for $n\geq2$.
+
+\begin{corollary}\label{cor:growth}
+For every $n\geq20$,
+\[
+ \mu(n)>\frac{n^{3/2}}{\sqrt2}-5n .
+\]
+The bound is witnessed by a member of the family of Theorem~\ref{thm:family}
+with $\varepsilon=2$, whose four support indices lie in $\{1,\dots,n\}$;
+for $n\geq72$ its shift also satisfies $m\geq n$. In particular, for every
+constant $C$ there are binary counterexamples to Conjecture~\ref{conj:GK4}
+with $m>Cn$.
+\end{corollary}
+
+\begin{proof}
+Put $s=\sqrt{n/2}$, let $p$ be the largest odd integer with $2p^2\leq n$
+(so $s-2<p\leq s$ and $p\geq3$), and let $k=\lfloor(n/2-p-1)/p\rfloor$.
+For $n\geq20$ we have $n\geq6p+2$, so $k\geq2$; indeed $6s+2\leq2s^2$ once
+$n\geq22$, and $p=3$ for $n=20,21$. Take $\varepsilon=2$, which is coprime
+to the odd number $p$. Then $z=2p^2\leq n$ and $y=2(kp+p+1)\leq n$, so the
+support lies in $\{1,\dots,n\}$. Since $k>(n/2-2p-1)/p$,
+\[
+ m=2\bigl(kp(p-1)-1\bigr)\geq(n-4p-2)(p-1)-2
+ \geq(2s^2-4s-2)(s-3)-2=2s^3-10s^2+10s+4,
+\]
+where the second inequality uses $s-2<p\leq s$ and $s\geq3$ (both factors
+are nonnegative). As $2s^3=n^{3/2}/\sqrt2$ and $10s^2=5n$, this gives the
+bound. Finally, $n^{3/2}/\sqrt2-5n\geq n$ when $n\geq72$.
+\end{proof}
+
+The bound is positive only for $n>50$; for smaller $n$ the corollary just
+records that the construction applies.
+
+For example, $n=100$ gives $(p,k)=(7,6)$ and $m=502$, and $n=10^4$ gives
+$(p,k)=(69,71)$ and $m=666262$, about $67n$; the quadratic bound
+\eqref{eq:GLY} is $9998$ and $99999998$ respectively.
+
+\begin{proposition}\label{prop:small}
+The following statements were verified by exhaustive exact computation
+(Section~\ref{sec:computation}).
+\begin{enumerate}[label=(\alph*)]
+\item Among all $m\geq n\geq1$ and all $\mathbf a\in\Z_{\geq0}^n$ with
+ $\deg\F_{m,\mathbf a}=m\sum_ia_i\leq88$, the only polynomial with a negative
+ coefficient is~\eqref{eq:smallest}.
+\item No polynomial $\F_{m,\mathbf a}$ with at most three factors (that is,
+ $\sum_ia_i\leq3$), $n\leq40$ and $m\geq n$ has a negative coefficient.
+\item Among binary $\mathbf a$ with largest support index $n\leq22$ and
+ $n\leq m\leq2n$, exactly four polynomials have a negative coefficient. All
+ have $m=22$, and their supports are $\{3,14,18,20\}$,
+ $\{6,7,14,18,20\}$, $\{12,14,17,18,20\}$ and $\{3,12,14,17,18,20\}$.
+\end{enumerate}
+\end{proposition}
+
+In (b), shifts beyond the range~\eqref{eq:GLY} need no computation. In all
+three searches, a polynomial has a negative coefficient exactly when one of
+its numerator degrees is a gap of the denominator semigroup; this is the
+evidence for Question~\ref{q:dichotomy} below.
+
+\section{Binary exponents with many negative coefficients}\label{sec:binary}
+
+The family of Theorem~\ref{thm:family} has few negative coefficients. This
+section gives binary, primitive counterexamples in which the number of
+coefficients equal to $-1$ is unbounded. The symbols $K$, $M$, $N$, $E$,
+$L$, $d$, $b$, $c$, $s_i$, $G_r$, $H_r$, $P_r$, $p_\ell$ and $g_\ell$ are
+local to this section.
+
+\begin{theorem}\label{thm:binary}
+Let $r\geq 3$ be an integer with $r\not\equiv 2\pmod 3$, and set
+\[
+ K=2r,\qquad M=4^r+1,\qquad N=2M-1,
+ \qquad d=\frac{M+1}{2},\quad b=d+1,\quad c=d+4.
+\]
+Define
+\[
+ s_i=M-2^i\quad(0\leq i<K),\qquad
+ \mathcal S=\{9,b,c\}\cup\{s_i:0\leq i<K\},\qquad
+ \mathcal B=\{2s:s\in\mathcal S\}\cup\{N\}.
+\]
+Then $\mathcal B$ has $2r+4$ distinct elements, its largest element is $N$,
+and $\gcd(\mathcal B)=1$. The quotient
+\[
+ F_r(q)=\prod_{v\in\mathcal B}\frac{1-q^{2M+v}}{1-q^v}
+\]
+is a polynomial in $\Z[q]$ of degree $D_r=4M(r+2)$. For every integer
+$j\geq 0$ with $9j<(M+3)/4$,
+\begin{equation}\label{eq:binary-negative-progression}
+ [q^{4M-1+18j}]F_r(q)
+ = [q^{D_r-(4M-1+18j)}]F_r(q)=-1.
+\end{equation}
+These positions are distinct, so $F_r$ has at least
+$2\lceil(M+3)/36\rceil$ negative coefficients. In the notation
+of~\eqref{eq:definition}, $F_r=\F_{m,\mathbf a}$ with $m=2M$, $n=2M-1$ and
+binary $\mathbf a$ supported on $\mathcal B$.
+\end{theorem}
+
+For $r=3$ the support is
+$\mathcal B=\{18,66,68,74,98,114,122,126,128,129\}$, the shift is $130$ and
+the degree is $1300$; the theorem gives the coefficient $-1$ at degrees
+$259$, $277$, $1023$ and $1041$.
+
+\begin{proof}
+We first check the support, then polynomiality, then the progression of
+negative coefficients.
+
+\paragraph{Support and primitivity.}
+The smallest chain element is $s_{K-1}=d$, and the next is
+$E:=s_{K-2}=(3M+1)/4$. Since $r\geq 3$, we have $9<d<b<c<E$: indeed
+$E-d=2^{K-2}\geq16$. All chain elements are distinct, and every element of
+$\mathcal S$ is smaller than $M$. It follows that $\mathcal S$ has $K+3$
+elements and $\mathcal B$ has $K+4$ elements, with largest element $N$. The
+support contains $2b=M+3$, $2c=M+9$ and $N=2M-1$, so its greatest common
+divisor divides $6$. It is odd, since $N$ is odd, and not divisible by $3$,
+since $M+3\equiv2\pmod3$. Thus $\gcd(\mathcal B)=1$.
+
+\paragraph{Polynomiality.}
+Put
+\[
+ G_r(t)=\prod_{s\in\mathcal S}\frac{1-t^{M+s}}{1-t^s}.
+\]
+The identities $M+s_0=N$ and $M+s_i=2s_{i-1}$ for $i\geq1$ give
+\[
+ \prod_{i=0}^{K-1}\frac{1-t^{M+s_i}}{1-t^{s_i}}
+ =\frac{1-t^N}{1-t^d}\prod_{i=0}^{K-2}(1+t^{s_i}).
+\]
+The three remaining numerator degrees satisfy $M+9=2c$, $M+b=3d$ and
+$M+c=3b$. Combining these identities yields
+\begin{equation}\label{eq:binary-telescope}
+ G_r(t)=\frac{[N]_t}{[9]_t}P_r(t),\qquad
+ P_r(t)=(1+t^c)[3]_{t^b}[3]_{t^d}
+              \prod_{i=0}^{K-2}(1+t^{s_i}).
+\end{equation}
+We claim that $[9]_t$ divides $P_r(t)$ in $\Z[t]$. First, $b\equiv1\pmod3$,
+so $\Phi_3(t)$ divides $[3]_{t^b}$. Second, the restriction on $r$ gives
+$M\equiv2$ or $5\pmod9$, hence $d\equiv6$ or $3\pmod9$. Thus $d=3e$ with
+$3\nmid e$, and $\Phi_9(t)$ divides $[3]_{t^d}$. (Both divisibilities follow
+by evaluating at primitive third and ninth roots of unity.) The two
+cyclotomic polynomials are monic and coprime, and $[9]_t=\Phi_3(t)\Phi_9(t)$.
+Hence $H_r(t):=P_r(t)/[9]_t\in\Z[t]$ and $G_r(t)=[N]_tH_r(t)$. Now
+\[
+ F_r(q)=G_r(q^2)\frac{1-q^{2N+1}}{1-q^N}
+ =H_r(q^2)[2N+1]_q\frac{1+q^N}{1+q}.
+\]
+Since $N$ is odd, $(1+q^N)/(1+q)$ is a polynomial. This proves
+$F_r\in\Z[q]$. Each of the $K+4$ factors raises the degree by $2M$, so the
+degree is $2M(K+4)=4M(r+2)$.
+
+\paragraph{A progression of negative coefficients.}
+Let $p_\ell$ be the number of partitions of $\ell$ into parts from
+$\mathcal S$ (with $p_\ell=0$ for $\ell<0$), and $g_\ell=[t^\ell]G_r(t)$.
+Fix $h=9j$ with $j\geq0$ and
+\[
+ h<L:=\frac{M+3}{4}=E+d-M.
+\]
+Since $L<d$, only the part $9$ can occur in a partition of $h$. Therefore
+$p_h=1$, while $p_{h-9}=1$ for $j\geq1$ and $p_{h-9}=0$ for $j=0$. We next
+show
+\begin{equation}\label{eq:binary-partition-count}
+ p_{M+h}=\begin{cases}0,&j=0,\\1,&j\geq1.\end{cases}
+\end{equation}
+If a partition of $M+h$ contained a chain part $s_i\geq E$, its remaining
+sum would be $M+h-s_i=2^i+h<d$, so the remaining parts would all equal $9$;
+this is impossible because $2^i+h$ is not divisible by $9$. Hence only the
+parts $9,d,b,c$ are available. Since $M+h<3d$, at most two of $d,b,c$ can
+occur. No partition uses none of them, because $M\equiv2$ or $5\pmod9$.
+None uses exactly one: since $d\equiv3$ or $6\pmod9$, the differences
+$M-d$, $M-b$ and $M-c$ are all nonzero modulo $9$. The possible sums of
+exactly two are
+\[
+ 2d=M+1,\quad d+b=M+2,\quad 2b=M+3,\quad
+ d+c=M+5,\quad b+c=M+6,\quad 2c=M+9.
+\]
+Only $2c$ agrees with $M+h$ modulo $9$, giving the unique partition into two
+parts $c$ and $j-1$ parts $9$ when $j\geq1$. This
+proves~\eqref{eq:binary-partition-count}.
+
+Among the numerator factors of $G_r$, only $1-t^{M+9}$ can contribute at
+degree $M+h$, because the next numerator degree is $M+d>M+h$. Thus
+$g_{M+h}=p_{M+h}-p_{h-9}=0$ and $g_h=p_h=1$. Expand the last factor of
+$F_r$ as a formal power series:
+\[
+ F_r(q)=G_r(q^2)(1-q^{2N+1})\sum_{\alpha\geq0}q^{\alpha N}.
+\]
+At degree $2N+1+2h=4M-1+2h$, the part without the subtracted term can use
+only $\alpha=1$: even $\alpha$ give the wrong parity, and $\alpha\geq3$ is
+too large because $h<L$ and $M\geq65$. Its contribution is $g_{M+h}$. The
+part with the subtracted term can use only $\alpha=0$, giving $-g_h$.
+Therefore $[q^{4M-1+2h}]F_r(q)=g_{M+h}-g_h=-1$, which is the first equality
+in~\eqref{eq:binary-negative-progression}.
+
+\paragraph{Reciprocity and counting.}
+Reciprocity gives the second equality
+in~\eqref{eq:binary-negative-progression}. There are exactly
+$\lceil(M+3)/36\rceil$ integers $j\geq0$ with $9j<(M+3)/4$. Their exponents
+satisfy $4M-1+18j<(9M+1)/2<D_r/2$, since $D_r/2=2M(r+2)\geq10M$, so they are
+distinct from their reflections.
+\end{proof}
+
+Exact expansion shows that the lower bound is not always attained: $F_3$,
+$F_4$ and $F_6$ have $4$, $26$ and $228$ negative coefficients, against the
+bounds $4$, $16$ and $228$.
+
+\section{A complete classification on one five-element support}
+\label{sec:cone}
+
+This section shows that, on a suitable fixed support, the polynomial cases
+and the nonnegative cases can be described completely. Fix the shift $22$,
+put $(b_1,\dots,b_5)=(6,14,18,20,21)$ (local notation), and for
+$\mathbf x=(x_1,\dots,x_5)\in\Z_{\geq0}^5$ let
+\[
+ Q_{\mathbf x}(q)=
+ \prod_{i=1}^{5}
+ \left(\frac{1-q^{22+b_i}}{1-q^{b_i}}\right)^{x_i},
+\]
+which is $\F_{22,\mathbf a}$ for the vector $\mathbf a$ of length $21$ with
+$a_{b_i}=x_i$ and zeros elsewhere.
+
+\begin{theorem}\label{thm:cone}
+For $\mathbf x\in\Z_{\geq0}^5$, the following conditions are equivalent:
+\begin{enumerate}[label=(\arabic*)]
+\item $Q_{\mathbf x}\in\Z[q]$;
+\item the integers
+\[
+s=x_5,\quad u=x_3-x_4,\quad v=x_2-x_3,\quad
+w=x_1-x_2+x_4-x_5,\quad z=-x_1+x_2-x_3+x_4-x_5
+\]
+are nonnegative;
+\item $\mathbf x=s(1,2,2,2,1)+u(1,2,2,1,0)+v(1,1,0,0,0)
++w(1,1,1,1,0)+z(0,1,1,1,0)$ with $s,u,v,w,z\in\Z_{\geq0}$ (the
+expression is then unique).
+\end{enumerate}
+For every $\mathbf x$, polynomial or not, $[q^{43}]Q_{\mathbf x}=-x_5$ in
+the ring of power series. Among the polynomial cases, $Q_{\mathbf x}$ has
+nonnegative coefficients if and only if $s=0$; when $s>0$, its first
+negative coefficient is at degree $43$ and equals $-s$.
+\end{theorem}
+
+So the polynomial exponent vectors form a simplicial cone whose five
+generators form a basis of $\Z^5$ (the determinant is $-1$), and
+nonnegativity holds exactly on the face $s=0$.
+
+\begin{proof}
+A quotient of products of factors $1-q^j$ is a polynomial exactly when every
+cyclotomic valuation is nonnegative. The indices $d\geq2$ that divide some
+denominator degree, with the valuation of $Q_{\mathbf x}$ at $\Phi_d$, are:
+\[
+\begin{array}{c|l}
+d&\text{valuation at }\Phi_d\\ \hline
+2&0\\
+3&-x_1+x_2-x_3+x_4-x_5=z\\
+4&x_1+x_2+x_3-x_4\\
+5,10,20&x_3-x_4=u\\
+6&-x_1+x_2-x_3+x_4=z+s\\
+7&x_1-x_2+x_4-x_5=w\\
+9,18&x_2-x_3=v\\
+14&x_1-x_2+x_4=w+s\\
+21&x_4-x_5 .
+\end{array}
+\]
+(The valuation at $\Phi_1$ is always $0$, and valuations at indices dividing
+no denominator degree are nonnegative.) The rows $3,5,7,9$ show that
+$z,u,w,v\geq0$ are necessary, and $s=x_5\geq0$ by hypothesis. Conversely,
+solving the defining equations gives
+\[
+x_1=s+u+v+w,\quad x_2=2s+2u+v+w+z,\quad
+x_3=2s+2u+w+z,\quad x_4=2s+u+w+z,\quad x_5=s,
+\]
+which is the generator expression in (3), proves its uniqueness and
+integrality, and makes every valuation nonnegative; for instance
+$x_4-x_5=s+u+w+z$ and $x_1+x_2+x_3-x_4=3s+4u+2v+2w+z$.
+
+For the coefficient at $q^{43}$, apply~\eqref{eq:gap-formula} with $m=22$
+and $i=21$ (here $n=21\leq m+1$). The number $43$ is a gap of
+$\langle6,14,18,20,21\rangle$: a representation would be odd, so it would
+use $21$ exactly once, leaving $22$; halving the remaining even parts would
+write $11$ with parts $3,7,9,10$, hence with $3$ and $7$ alone (as $9=3+3+3$
+and $10=3+7$), which is impossible. For $j\in\{6,14,18,20\}$ the numbers
+$21-j=15,7,3,1$ are odd and smaller than the smallest odd element $21$ of
+the semigroup, so $P(21-j)=0$. Hence $[q^{43}]Q_{\mathbf x}=-x_5P(0)=-x_5$.
+
+It remains to prove positivity when $s=0$. Denote the five generator
+quotients, in the order of (3), by $P_0,P_u,P_v,P_w,P_z$. Direct
+cancellation gives
+\[
+\begin{split}
+P_v(q)&=(1+q^{14})[6]_{q^6},\qquad
+P_z(q)=(1+q^{18})(1+q^{20})[3]_{q^{14}},\\
+P_w(q)&=(1+q^{14})(1+q^{18})(1+q^{20})[7]_{q^6},\\
+P_u(q)&=(1+q^{14})(1+q^{18})^2(1+q^{20})R(q^2),\qquad
+ R(t)=\frac{(1-t^{20})(1-t^{21})}{(1-t^3)(1-t^7)}=[20]_t\Phi_{21}(t).
+\end{split}
+\]
+The first three visibly have nonnegative coefficients. For $R$, let
+$T=\langle3,7\rangle$. Every element of $T$ has a unique representation
+$3\alpha+7\beta$ with $\alpha\geq0$ and $\beta\in\{0,1,2\}$, so
+$\sum_{j\in T}t^j=(1-t^{21})/((1-t^3)(1-t^7))$. Since $20=2\cdot3+2\cdot7\in
+T$, the coefficient of $t^j$ in $R$ is $\mathbf 1_T(j)-\mathbf 1_T(j-20)\geq
+0$. (Nonnegativity of $R$ also follows from~\cite[Lemma 5]{GK}.) So
+$P_u,P_v,P_w,P_z$ have nonnegative coefficients, and so does any product of
+them, which settles $s=0$. Finally, $P_0=P_u\,(1+q^{21})(1-q^{43})/(1-q^{20})$,
+so
+\[
+ Q_{\mathbf x}(q)=B_{\mathbf x}(q)(1-q^{43})^s,\qquad
+ B_{\mathbf x}(q)=
+ \frac{P_u^{s+u}P_v^vP_w^wP_z^z(1+q^{21})^s}{(1-q^{20})^s},
+\]
+where $B_{\mathbf x}$ is a power series with nonnegative coefficients and
+constant term $1$. Hence every coefficient of $Q_{\mathbf x}$ below degree
+$43$ is nonnegative, while the coefficient at $43$ is $-s<0$ when $s>0$.
+\end{proof}
+
+\begin{corollary}\label{cor:seed}
+Within this support and shift, every counterexample has at least eight
+factors counted with multiplicity, and the only one with eight factors is
+\[
+ \frac{(1-q^{28})(1-q^{36})^2(1-q^{40})^2(1-q^{42})^2(1-q^{43})}
+      {(1-q^6)(1-q^{14})^2(1-q^{18})^2(1-q^{20})^2(1-q^{21})},
+\]
+of degree $176$, with coefficient $-1$ at $q^{43}$ and $q^{133}$ and no other
+negative coefficient.
+\end{corollary}
+
+\begin{proof}
+By Theorem~\ref{thm:cone}, $\sum_ix_i=8s+6u+2v+4w+3z$, and a negative
+coefficient requires $s\geq1$. Equality with $8$ forces $s=1$ and
+$u=v=w=z=0$, the vector $(1,2,2,2,1)$. The statement about all its negative
+coefficients is a finite check by exact expansion.
+\end{proof}
+
+Powers of any counterexample are again counterexamples, and by
+Lemma~\ref{lem:gap} the coefficient at the gap scales with the exponent; on
+this support, $Q_{\mathbf x}$ with $s$ large has coefficient $-s$ at $q^{43}$.
+
+\section{Discussion and open questions}\label{sec:discussion}
+
+This section places the results in context and lists the questions they
+leave open.
+
+\paragraph{What fails and what survives.}
+Conjecture~\ref{conj:GK4} fails already with four binary factors, at degree
+$88$, and for shifts as large as order $n^{3/2}$. The symmetric-exponent
+Conjecture 3 of~\cite{GK}, Stanton's conjecture that assumes polynomiality
+for all shifts, and Conjecture 1 on quotients of $q$-binomial coefficients
+are not addressed by these constructions, which are neither symmetric nor of
+$q$-binomial form.
+
+\paragraph{A corrected conjecture.}
+Lemma~\ref{lem:gap} says that, for $m\geq n-1$, a numerator gap forces a
+negative coefficient. In every case searched in
+Proposition~\ref{prop:small} the converse also held: every polynomial with
+no numerator gap was nonnegative.
+
+\begin{question}\label{q:dichotomy}
+Let $m\geq n$ and suppose $\F_{m,\mathbf a}$ is a polynomial. If every
+numerator degree $m+i$ with $a_i>0$ lies in $\langle\supp\mathbf a\rangle$,
+must $\F_{m,\mathbf a}$ have nonnegative coefficients? By
+Lemma~\ref{lem:gap}, a positive answer would make this condition
+equivalent to nonnegativity.
+\end{question}
+
+The criterion of~\cite[Proposition 1.4]{GLY} asks for the analogous
+condition for every subset of denominator factors; a positive answer would
+say that, in the polynomial case with $m\geq n$, the full set suffices.
+
+\paragraph{The threshold.}
+Corollary~\ref{cor:growth} and~\eqref{eq:GLY} give
+$n^{3/2}/\sqrt2-5n<\mu(n)\leq2n\lfloor n/2\rfloor-2$. Determining the order
+of growth of $\mu(n)$, or even whether $\mu(n)/n^{3/2}$ is bounded, is open.
+In the family of Theorem~\ref{thm:family} the obstruction to larger shifts is
+the index $z=\varepsilon p^2$, which must not exceed $n$.
+
+\section{Exact computations}\label{sec:computation}
+
+This section describes the computations that accompany the proofs. All
+proofs above are complete without them; the computations check the
+statements on explicit ranges and establish Proposition~\ref{prop:small},
+which is a finite statement proved by exhaustion. All scripts use only the
+Python standard library and exact integer arithmetic, and every check raises
+an error on failure (they do not rely on \texttt{assert}).
+
+\begin{itemize}[leftmargin=1.5em]
+\item \texttt{verify.py} checks Theorem~\ref{thm:cone} on all
+ $6^5=7776$ vectors $\mathbf x\in\{0,\dots,5\}^5$ (108 polynomial cases, 80
+ nonnegative), the generator identities, Corollary~\ref{cor:seed} by full
+ expansion and cross-multiplication, and Theorem~\ref{thm:binary} by full
+ expansion for $r=3,4$ and through the first target for $r=6,7$.
+\item \texttt{check\_extensions.py} tests formula~\eqref{eq:gap-formula} on
+ $3000$ random instances; checks Theorem~\ref{thm:family} for all $540$
+ admissible triples with $3\leq p\leq13$, $2\leq k\leq10$ and
+ $2\leq\varepsilon\leq10$ (polynomiality by cyclotomic valuations, the
+ identities~\eqref{eq:family-identities}, the gap, and the coefficient
+ $-1$, with full expansion when the degree is at most $40000$); checks the
+ parameter choice and inequalities of Corollary~\ref{cor:growth} for every
+ $20\leq n\leq10^5$; checks every lower-side position
+ in~\eqref{eq:binary-negative-progression} for $r=3,4,6,7$; and counts all
+ negative coefficients of $F_3$, $F_4$ and $F_6$ by full expansion.
+\item \texttt{search\_small.py} performs the three exhaustive searches of
+ Proposition~\ref{prop:small}, deciding polynomiality by cyclotomic
+ valuations and computing coefficients up to half the degree (enough, by
+ reciprocity). It examines $80498$, $142656$ and $1486096$ polynomial cases
+ in searches (a), (b) and (c) respectively.
+\end{itemize}
+
+The scripts, their recorded outputs and instructions are distributed with
+this paper. No proof-assistant formalisation is claimed.
+
+\paragraph{Use of AI tools.}
+The constructions, proofs, computations and text were produced with
+substantial assistance from AI systems, and were checked by independent
+recomputation and by line-by-line review of every proof. The paper has not
+been refereed.
+
+\begin{thebibliography}{9}
+\bibitem{BS}
+S.~C. Billey and J.~P. Swanson.
+\newblock Cyclotomic generating functions.
+\newblock \emph{The Electronic Journal of Combinatorics}, 31(4):P4.4, 2024.
+\newblock \href{https://doi.org/10.37236/12687}{doi:10.37236/12687}.
+
+\bibitem{GK}
+M.~Gatzweiler and C.~Krattenthaler.
+\newblock A positivity conjecture for a quotient of $q$-binomial
+ coefficients.
+\newblock \emph{The Ramanujan Journal}, 69(1), Article 13, 2026 (published
+ online 17 December 2025).
+\newblock \href{https://doi.org/10.1007/s11139-025-01285-2}{doi:10.1007/s11139-025-01285-2};
+ \href{https://arxiv.org/abs/2502.06032}{arXiv:2502.06032}.
+
+\bibitem{GLY}
+M.~Gatzweiler, F.~Levic\'an-Santib\'a\~nez and A.~Yoshida.
+\newblock Cyclotomic generating functions, empty weighted complete
+ intersections and positivity.
+\newblock Preprint, 2026.
+\newblock \href{https://arxiv.org/abs/2603.22226}{arXiv:2603.22226}.
+\end{thebibliography}
+\end{document}

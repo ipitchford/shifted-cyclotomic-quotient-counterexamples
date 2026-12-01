@@ -1,0 +1,36 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "Negative coefficients in shifted cyclotomic quotients: a semigroup obstruction and counterexamples to a positivity conjecture"
+abstract: "Unrefereed research candidate. Conjecture 4 of Gatzweiler and Krattenthaler (shifted cyclotomic quotients with shift m at least n are nonnegative whenever they are polynomials) is false. A semigroup lemma shows that a numerator degree outside the semigroup of denominator degrees forces a negative coefficient once m >= n - 1. An explicit four-factor family gives counterexamples; its smallest member has m = 22, degree 88 and coefficient -1 at q^25, and is the only counterexample of degree at most 88. Counterexamples exist with m > n^(3/2)/sqrt(2) - 5n, so no linear threshold restores positivity."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-01"
+doi: "10.5281/zenodo.24723263"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24723263"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.24723262"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/shifted-cyclotomic-quotient-counterexamples"
+url: "https://evidencepress.org/releases/shifted-cyclotomic-quotient-counterexamples/"
+license: CC0-1.0
+keywords:
+  - cyclotomic generating functions
+  - q-binomial coefficients
+  - positivity conjecture
+  - counterexample
+  - numerical semigroups
+preferred-citation:
+  type: article
+  title: "Negative coefficients in shifted cyclotomic quotients: a semigroup obstruction and counterexamples to a positivity conjecture"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.24723263"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

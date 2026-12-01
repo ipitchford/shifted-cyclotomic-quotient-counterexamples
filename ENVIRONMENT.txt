@@ -1,0 +1,16 @@
+Release replay environment (1 December 2026, macOS arm64 host)
+Interpreter (printed inside the run, not assumed): `uv run --python 3.12 python3` resolved through the local shim to
+CPython 3.14.7. The scripts use only the Python standard library; no packages, no compiler, no random seed beyond the
+fixed seeds in the scripts. Working directory: the package root (scripts write results/ next to code/).
+Flags: python3 -I -B -O. Run time: verify.py about 1 s, check_extensions.py about 3 s, search_small.py about 6 minutes,
+one CPU.
+GitHub CI: ubuntu-latest, actions/setup-python 3.12. Job "replay" (every push): manifest; verify.py and
+check_extensions.py under -O in a fresh copy; exact comparison with the shipped outputs by tools/compare_results.py;
+a negative control (the expected coefficient sum 100 of the degree-88 example changed to 101 in check_extensions.py
+must fail under -O); working tree unchanged. Job "exhaustive-search" (manual dispatch only, about 6 minutes, kept off
+the critical path): search_small.py under -O with the exact comparison.
+Comparison policy: all arithmetic is exact integer, so every output must match exactly after removing, at any depth,
+the fields python, platform, elapsed_seconds, checker_sha256 and data_sha256 (interpreter, host, timing and hashes of
+the script and data files). No float tolerance is used or needed.
+On the release host the outputs of all three scripts agreed with the shipped results under this policy; four of the
+seven files were byte-identical (the other three differ only in the ignored fields).
